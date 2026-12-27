@@ -749,13 +749,17 @@ PAPPL, the latest GIT snapshot of cups-filters, and the latest GIT
 snapshot of pappl-retrofit (master branches of each). They all need to
 be compiled (`./autogen.sh; ./configure; make`), installing not
 needed. Also install the header files of all needed libraries
-(installing "libcups2-dev" should do it).
+(installing "libcups2-dev", "libcurl4-openssl-dev", and "libssl-dev"
+should do it).
 
 In the directory with hplip-printer-app.c run the command line
 
 ```
-gcc -o hplip-printer-app hplip-printer-app.c hplip-plugin-verify.c hplip-download-policy.c $PAPPL_SRC/pappl/libpappl.a $CUPS_FILTERS_SRC/.libs/libppd.a $CUPS_FILTERS_SRC/.libs/libcupsfilters.a $PAPPL_RETROFIT_SRC/.libs/libpappl-retrofit.a -ldl -lpthread  -lppd -lcups -lavahi-common -lavahi-client -lgnutls -ljpeg -lpng16 -ltiff -lz -lm -lusb-1.0 -lpam -lqpdf -lstdc++ -I. -I$PAPPL_SRC/pappl -I$CUPS_FILTERS_SRC/ppd -I$CUPS_FILTERS_SRC/cupsfilters -I$PAPPL_RETROFIT_SRC/pappl/retrofit -L$CUPS_FILTERS_SRC/.libs/ -L$PAPPL_RETROFIT_SRC/.libs/
+gcc -o hplip-printer-app '-DHPLIP_CONF_DIR="/etc/hp"' '-DHPLIP_PLUGIN_STATE_DIR="/var/lib/hp"' '-DHPLIP_SIGNING_KEY="/usr/share/hplip/signing-key.asc"' '-DHPLIP_APP_STATE_DIR="/var/lib/hplip-printer-app"' hplip-printer-app.c hplip-plugin-verify.c hplip-download-policy.c hplip-plugin-arch.c $PAPPL_SRC/pappl/libpappl.a $CUPS_FILTERS_SRC/.libs/libppd.a $CUPS_FILTERS_SRC/.libs/libcupsfilters.a $PAPPL_RETROFIT_SRC/.libs/libpappl-retrofit.a -ldl -lpthread  -lppd -lcups -lcurl -lcrypto -lavahi-common -lavahi-client -lgnutls -ljpeg -lpng16 -ltiff -lz -lm -lusb-1.0 -lpam -lqpdf -lstdc++ -I. -I$PAPPL_SRC/pappl -I$CUPS_FILTERS_SRC/ppd -I$CUPS_FILTERS_SRC/cupsfilters -I$PAPPL_RETROFIT_SRC/pappl/retrofit -L$CUPS_FILTERS_SRC/.libs/ -L$PAPPL_RETROFIT_SRC/.libs/
 ```
+
+The `-D` options set paths which the code has no defaults for. The values
+shown are the defaults of the Makefile.
 
 There is also a Makefile, but this needs PAPPL, cups-filters 2.x,
 pappl-retrofit, and Ghostscript (`gs`, used to generate the test page) to
